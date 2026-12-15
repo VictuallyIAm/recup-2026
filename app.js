@@ -12,14 +12,18 @@
     "assets/8.png",
   ];
 
+  const app = document.getElementById("app");
   const image = document.getElementById("story-image");
   const progress = document.getElementById("progress");
+  const tapZones = document.getElementById("tap-zones");
   const tapLeft = document.getElementById("tap-left");
   const tapRight = document.getElementById("tap-right");
 
   let index = 0;
   let timerId = null;
   let segments = [];
+  let ready = false;
+  const cache = new Map();
 
   function isLast() {
     return index === STORIES.length - 1;
@@ -72,7 +76,11 @@
         (src) =>
           new Promise((resolve) => {
             const img = new Image();
-            img.onload = resolve;
+            img.decoding = "async";
+            img.onload = () => {
+              cache.set(src, img);
+              resolve();
+            };
             img.onerror = resolve;
             img.src = src;
           })
@@ -81,9 +89,16 @@
   }
 
   function showStory(nextIndex) {
+    if (!ready) {
+      return;
+    }
+
     index = Math.max(0, Math.min(nextIndex, STORIES.length - 1));
     clearTimer();
-    image.src = STORIES[index];
+
+    const src = STORIES[index];
+    const cached = cache.get(src);
+    image.src = cached ? cached.src : src;
     updateProgress();
 
     if (!isLast()) {
@@ -94,6 +109,9 @@
   }
 
   function goPrev() {
+    if (!ready) {
+      return;
+    }
     if (index > 0) {
       showStory(index - 1);
     } else {
@@ -102,11 +120,21 @@
   }
 
   function goNext() {
+    if (!ready) {
+      return;
+    }
     if (isLast()) {
       openTelegram();
       return;
     }
     showStory(index + 1);
+  }
+
+  function startStories() {
+    ready = true;
+    app.classList.remove("is-loading");
+    tapZones.hidden = false;
+    showStory(0);
   }
 
   tapLeft.addEventListener("pointerdown", (event) => {
@@ -120,6 +148,5 @@
   });
 
   buildProgress();
-  preloadStories();
-  showStory(0);
+  preloadStories().then(startStories);
 })();

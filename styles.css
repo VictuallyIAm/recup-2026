@@ -40,16 +40,56 @@ body {
   pointer-events: none;
 }
 
+.loader {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  overflow: hidden;
+}
+
+.loader__image {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: blur(28px) saturate(1.1);
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+.story-frame:not(.is-loading) .loader {
+  display: none;
+}
+
+.story-frame.is-loading .progress,
+.story-frame.is-loading .story-image {
+  visibility: hidden;
+}
+
 @media (max-width: 600px) {
-  .story-image {
+  .story-image,
+  .loader__image {
     inset: 0;
     top: 0;
     left: 0;
-    transform: none;
     width: 100%;
     height: 100%;
     max-width: none;
     object-fit: cover;
+  }
+
+  .story-image {
+    position: absolute;
+    transform: none;
+  }
+
+  .loader__image {
+    transform: scale(1.08);
   }
 }
 
@@ -105,6 +145,10 @@ body {
   inset: 0;
   z-index: 1;
   display: flex;
+}
+
+.tap-zones[hidden] {
+  display: none;
 }
 
 .tap-zone {

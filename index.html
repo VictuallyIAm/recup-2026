@@ -7,12 +7,15 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="app" class="story-frame">
+  <div id="app" class="story-frame is-loading">
     <div class="progress" id="progress" aria-hidden="true"></div>
     <img id="story-image" class="story-image" alt="" draggable="false" />
-    <div class="tap-zones">
+    <div class="tap-zones" id="tap-zones" hidden>
       <button type="button" class="tap-zone tap-zone--left" id="tap-left" aria-label="Previous story"></button>
       <button type="button" class="tap-zone tap-zone--right" id="tap-right" aria-label="Next story"></button>
+    </div>
+    <div class="loader" id="loader" aria-busy="true" aria-label="Loading">
+      <img class="loader__image" src="assets/1.png" alt="" draggable="false" />
     </div>
   </div>
   <script src="app.js"></script>
