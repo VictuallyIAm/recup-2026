@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Stories</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="story-frame">
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <img id="story-image" class="story-image" alt="" draggable="false" />
+    <div class="tap-zones">
+      <button type="button" class="tap-zone tap-zone--left" id="tap-left" aria-label="Previous story"></button>
+      <button type="button" class="tap-zone tap-zone--right" id="tap-right" aria-label="Next story"></button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
