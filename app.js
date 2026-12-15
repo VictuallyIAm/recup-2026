@@ -66,6 +66,20 @@
     window.open(TELEGRAM_URL, "_blank", "noopener,noreferrer");
   }
 
+  function preloadStories() {
+    return Promise.all(
+      STORIES.map(
+        (src) =>
+          new Promise((resolve) => {
+            const img = new Image();
+            img.onload = resolve;
+            img.onerror = resolve;
+            img.src = src;
+          })
+      )
+    );
+  }
+
   function showStory(nextIndex) {
     index = Math.max(0, Math.min(nextIndex, STORIES.length - 1));
     clearTimer();
@@ -80,10 +94,6 @@
   }
 
   function goPrev() {
-    if (isLast()) {
-      openTelegram();
-      return;
-    }
     if (index > 0) {
       showStory(index - 1);
     } else {
@@ -110,5 +120,6 @@
   });
 
   buildProgress();
+  preloadStories();
   showStory(0);
 })();
