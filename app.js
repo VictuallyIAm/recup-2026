@@ -18,6 +18,7 @@
   const tapZones = document.getElementById("tap-zones");
   const tapLeft = document.getElementById("tap-left");
   const tapRight = document.getElementById("tap-right");
+  const telegramHit = document.getElementById("telegram-hit");
 
   let index = 0;
   let timerId = null;
@@ -27,6 +28,13 @@
 
   function isLast() {
     return index === STORIES.length - 1;
+  }
+
+  function syncLastStoryUi() {
+    const last = isLast();
+    app.classList.toggle("is-last", last);
+    telegramHit.hidden = !last;
+    tapRight.hidden = last;
   }
 
   function buildProgress() {
@@ -66,10 +74,6 @@
     });
   }
 
-  function openTelegram() {
-    window.open(TELEGRAM_URL, "_blank", "noopener,noreferrer");
-  }
-
   function preloadStories() {
     return Promise.all(
       STORIES.map(
@@ -100,6 +104,7 @@
     const cached = cache.get(src);
     image.src = cached ? cached.src : src;
     updateProgress();
+    syncLastStoryUi();
 
     if (!isLast()) {
       timerId = setTimeout(() => {
@@ -120,11 +125,7 @@
   }
 
   function goNext() {
-    if (!ready) {
-      return;
-    }
-    if (isLast()) {
-      openTelegram();
+    if (!ready || isLast()) {
       return;
     }
     showStory(index + 1);
@@ -137,15 +138,17 @@
     showStory(0);
   }
 
-  tapLeft.addEventListener("pointerdown", (event) => {
-    event.preventDefault();
-    goPrev();
-  });
+  function bindTap(el, handler) {
+    el.addEventListener("click", (event) => {
+      event.preventDefault();
+      handler();
+    });
+  }
 
-  tapRight.addEventListener("pointerdown", (event) => {
-    event.preventDefault();
-    goNext();
-  });
+  bindTap(tapLeft, goPrev);
+  bindTap(tapRight, goNext);
+
+  telegramHit.href = TELEGRAM_URL;
 
   function wait(ms) {
     return new Promise((resolve) => {

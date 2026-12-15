@@ -178,12 +178,34 @@ body {
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
+  touch-action: manipulation;
 }
 
 .tap-zone--left {
   width: 40%;
+  flex-shrink: 0;
 }
 
 .tap-zone--right {
   width: 60%;
+  flex: 1;
+}
+
+.telegram-hit {
+  display: block;
+  text-decoration: none;
+  color: transparent;
+}
+
+.telegram-hit[hidden],
+.tap-zone--right[hidden] {
+  display: none;
+}
+
+.story-frame.is-last .tap-zone--right:not(.telegram-hit) {
+  display: none;
+}
+
+.story-frame.is-last .telegram-hit {
+  display: block;
 }
