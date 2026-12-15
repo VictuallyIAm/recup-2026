@@ -147,6 +147,12 @@
     goNext();
   });
 
+  function wait(ms) {
+    return new Promise((resolve) => {
+      setTimeout(resolve, ms);
+    });
+  }
+
   buildProgress();
-  preloadStories().then(startStories);
+  Promise.all([preloadStories(), wait(3000)]).then(startStories);
 })();
